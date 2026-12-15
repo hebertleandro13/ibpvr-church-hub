@@ -1,7 +1,6 @@
 export interface AppUser {
   name: string;
   email: string;
-  role: string;
 }
 
 export type ModuleId =

@@ -1,44 +1,37 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { lovable } from "@/integrations/lovable-client";
 import type { AppUser } from "@/types";
 
-// Placeholder session carried over from the original app: the signed-in user lives
-// in memory only, so a page reload returns to the login screen.
-const SESSION_KEY = "ibpvr-session";
+// The app's language, passed to the hosted sign-in and account pages.
+const LOCALE = "pt-BR";
+const HOME = "/dashboard";
+const LOGIN = "/";
 
-// Used by /dashboard-preview, which shows the panel without going through login.
-export const PREVIEW_USER: AppUser = {
-  name: "Visualização",
-  email: "preview@ibpvr.local",
-  role: "Visualização",
-};
-
-interface SessionValue {
-  user: AppUser | null;
-  login: (user: AppUser) => void;
-  logout: () => void;
+function nameFromEmail(email: string) {
+  return (email.split("@")[0] ?? "")
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
 
-const SessionContext = createContext<SessionValue | null>(null);
-
-export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<AppUser | null>(null);
-
-  const login = useCallback((next: AppUser) => {
-    sessionStorage.setItem(SESSION_KEY, "active");
-    setUser(next);
-  }, []);
-
-  const logout = useCallback(() => {
-    sessionStorage.removeItem(SESSION_KEY);
-    setUser(null);
-  }, []);
-
-  const value = useMemo(() => ({ user, login, logout }), [user, login, logout]);
-  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+/** The signed-in person, or null when signed out. */
+export function useSession(): { user: AppUser | null; isPending: boolean } {
+  const { data, isPending } = lovable.auth.useSession();
+  const account = data?.user;
+  if (!account) return { user: null, isPending };
+  const email = account.email ?? "";
+  const name = account.name?.trim() || nameFromEmail(email) || "Usuário";
+  return { user: { name, email }, isPending };
 }
 
-export function useSession() {
-  const ctx = useContext(SessionContext);
-  if (!ctx) throw new Error("useSession must be used inside SessionProvider");
-  return ctx;
-}
+// Call these straight from a click handler, before awaiting anything else,
+// so the browser allows the sign-in window to open.
+export const signIn = () =>
+  lovable.auth.signIn({ callbackURL: HOME, errorCallbackURL: LOGIN, locale: LOCALE });
+
+export const signUp = () =>
+  lovable.auth.signUp({ callbackURL: HOME, errorCallbackURL: LOGIN, locale: LOCALE });
+
+export const signOut = () => lovable.auth.signOut({ callbackURL: LOGIN });
+
+export const openAccount = () => lovable.auth.openAccount({ locale: LOCALE });

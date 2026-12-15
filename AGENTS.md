@@ -33,5 +33,6 @@ use the editor.
 
 - Every screen is a route file: `/` is the login, and the signed-in screens (dashboard and one file per module) live under the `_app` layout route, which renders the shell. Why: no state-based page switcher, so each screen has its own URL.
 - Screen components live in `src/modules/<module>/`; route files only wire head metadata and the component. Why: keeps the per-module folder structure of the original app.
-- Session state is read only through `useSession()` in `src/lib/session.tsx`. Why: one place to swap the placeholder login for real accounts.
+- Components read the signed-in person and start sign-in, sign-out and account management only through `src/lib/session.tsx`, which wraps Lovable Auth. Why: one place for locale and landing pages.
+- The `_app` layout's `beforeLoad` is the only screen guard; any server function that returns or changes private data must check the session itself. Why: route guards do not protect server functions.
 - Brand colors are the `navy-*` and `gold-*` scales defined in `src/styles.css`; components use those (plus neutral slate/white), never raw hex values. Why: one palette source.

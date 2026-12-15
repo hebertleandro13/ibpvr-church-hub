@@ -1,12 +1,12 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
-import { Link, useLocation } from '@tanstack/react-router';
-import { Church, LayoutDashboard, LogOut, Menu, X, ChevronRight } from 'lucide-react';
+import { Link, useLocation, useRouter } from '@tanstack/react-router';
+import { Church, LayoutDashboard, LogOut, Menu, UserCog, X, ChevronRight } from 'lucide-react';
 import { MODULES, ICON_MAP } from '@/data/modules';
+import { openAccount, signOut } from '@/lib/session';
 import type { ModuleId, AppUser } from '@/types';
 
 interface ShellProps {
   user: AppUser;
-  onLogout: () => void;
   children: ReactNode;
 }
 
@@ -18,8 +18,25 @@ type NavItem = {
   icon: ComponentType<{ className?: string }>;
 };
 
-export default function AppShell({ user, onLogout, children }: ShellProps) {
+export default function AppShell({ user, children }: ShellProps) {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [accountError, setAccountError] = useState('');
+
+  const handleLogout = () => {
+    setAccountError('');
+    signOut()
+      .then(({ error }) => {
+        if (error) setAccountError('Não foi possível sair. Tente novamente.');
+        else void router.invalidate();
+      })
+      .catch(() => setAccountError('Não foi possível sair. Tente novamente.'));
+  };
+
+  const handleAccount = () => {
+    const { error } = openAccount();
+    setAccountError(error ? 'Não foi possível abrir a sua conta. Tente novamente.' : '');
+  };
   const pathname = useLocation({ select: (l) => l.pathname });
   const activeModule = MODULES.find((m) => pathname === `/${m.id}`);
   const active: ModuleId | 'dashboard' = activeModule?.id ?? 'dashboard';
@@ -75,10 +92,18 @@ export default function AppShell({ user, onLogout, children }: ShellProps) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-            <p className="truncate text-xs text-gold-300">{user.role}</p>
+            <p className="truncate text-xs text-gold-300">{user.email}</p>
           </div>
           <button
-            onClick={onLogout}
+            onClick={handleAccount}
+            title="Minha conta"
+            aria-label="Minha conta"
+            className="rounded-lg p-2 text-navy-200 transition hover:bg-navy-800 hover:text-gold-400"
+          >
+            <UserCog className="h-4 w-4" />
+          </button>
+          <button
+            onClick={handleLogout}
             title="Sair"
             aria-label="Sair"
             className="rounded-lg p-2 text-navy-200 transition hover:bg-navy-800 hover:text-gold-400"
@@ -86,6 +111,11 @@ export default function AppShell({ user, onLogout, children }: ShellProps) {
             <LogOut className="h-4 w-4" />
           </button>
         </div>
+        {accountError && (
+          <p role="alert" className="mt-2 px-1 text-xs text-gold-300">
+            {accountError}
+          </p>
+        )}
       </div>
     </div>
   );

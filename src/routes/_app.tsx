@@ -1,32 +1,21 @@
-import { Outlet, createFileRoute, useLocation, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import AppShell from "@/modules/AppShell";
-import { PREVIEW_USER, useSession } from "@/lib/session";
+import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/_app")({
+  // Only signed-in people reach the panel and its modules.
+  beforeLoad: ({ context }) => {
+    if (!context.session) throw redirect({ to: "/" });
+  },
   component: AppLayout,
 });
 
 function AppLayout() {
-  const { user, logout } = useSession();
-  const navigate = useNavigate();
-  const pathname = useLocation({ select: (l) => l.pathname });
-  const current = user ?? (pathname === "/dashboard-preview" ? PREVIEW_USER : null);
-
-  useEffect(() => {
-    if (!current) navigate({ to: "/", replace: true });
-  }, [current, navigate]);
-
-  if (!current) return null;
+  const { user } = useSession();
+  if (!user) return null;
 
   return (
-    <AppShell
-      user={current}
-      onLogout={() => {
-        logout();
-        navigate({ to: "/" });
-      }}
-    >
+    <AppShell user={user}>
       <Outlet />
     </AppShell>
   );

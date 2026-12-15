@@ -1,9 +1,21 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import LoginPage from "@/modules/LoginPage";
-import { useSession } from "@/lib/session";
+
+interface LoginSearch {
+  error?: string;
+  error_description?: string;
+}
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): LoginSearch => ({
+    ...(typeof search["error"] === "string" ? { error: search["error"] } : {}),
+    ...(typeof search["error_description"] === "string"
+      ? { error_description: search["error_description"] }
+      : {}),
+  }),
+  beforeLoad: ({ context }) => {
+    if (context.session) throw redirect({ to: "/dashboard" });
+  },
   head: () => ({
     meta: [
       { title: "Entrar — IBPVR Gestão Eclesiástica" },
@@ -22,12 +34,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { user, login } = useSession();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (user) navigate({ to: "/dashboard", replace: true });
-  }, [user, navigate]);
-
-  return <LoginPage onLogin={login} />;
+  const { error, error_description } = Route.useSearch();
+  return <LoginPage failed={Boolean(error)} failureDetail={error_description} />;
 }

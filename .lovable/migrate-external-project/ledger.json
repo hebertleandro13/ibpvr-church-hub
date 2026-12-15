@@ -23,9 +23,9 @@
   {
     "capability": "auth identities",
     "source": "placeholder login: any email/password accepted, user held in memory only",
-    "outcome": "preserve placeholder pending user decision",
+    "outcome": "replaced placeholder login with Lovable Auth accounts (sign-up off, invitation only); source had no real users to import",
     "status": "pending",
-    "next_action": "User answers the sign-in question; add real accounts if chosen"
+    "next_action": "Owner confirms sign-in and sign-out in the preview; sign-out could not be confirmed in the sandbox"
   },
   {
     "capability": "authorization",
@@ -65,7 +65,7 @@
   {
     "capability": "cutover",
     "source": "/dashboard-preview no-login preview path",
-    "outcome": "preserve",
+    "outcome": "/dashboard-preview removed at user request for real accounts (it bypassed sign-in)",
     "status": "verified",
     "next_action": "none"
   },

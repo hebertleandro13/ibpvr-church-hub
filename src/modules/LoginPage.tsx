@@ -1,35 +1,27 @@
 import { useState } from 'react';
-import { Church, Lock, Mail } from 'lucide-react';
-import type { FormEvent } from 'react';
-import type { AppUser } from '@/types';
+import { useRouter } from '@tanstack/react-router';
+import { Church, LogIn, MailCheck } from 'lucide-react';
+import { signIn, signUp } from '@/lib/session';
 
 interface LoginPageProps {
-  onLogin: (user: AppUser) => void;
+  /** True when the visitor came back from a sign-in that did not complete. */
+  failed?: boolean;
+  failureDetail?: string | undefined;
 }
 
-export default function LoginPage({ onLogin }: LoginPageProps) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export default function LoginPage({ failed = false, failureDetail }: LoginPageProps) {
+  const router = useRouter();
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !password.trim()) {
-      setError('Informe o e-mail e a senha para entrar.');
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setError('Digite um e-mail válido.');
-      return;
-    }
+  // Called straight from the click so the browser allows the sign-in window.
+  const start = (action: typeof signIn) => {
     setError('');
-    const displayName = email
-      .trim()
-      .split('@')[0]!
-      .split(/[._-]+/)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(' ');
-    onLogin({ name: displayName || 'Usuário', email: email.trim(), role: 'Usuário' });
+    action()
+      .then(({ error: failure }) => {
+        if (failure) setError('Não foi possível concluir a entrada. Tente novamente.');
+        else void router.invalidate();
+      })
+      .catch(() => setError('Não foi possível concluir a entrada. Tente novamente.'));
   };
 
   return (
@@ -74,49 +66,32 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           <h1 className="text-2xl font-bold text-navy-900">Bem-vindo de volta</h1>
           <p className="mt-1 text-sm text-slate-500">Entre com sua conta para acessar o painel.</p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-navy-900">
-                E-mail
-              </label>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="voce@ibpvr.org.br"
-                  className="input-field pl-10"
-                />
-              </div>
+          {failed && (
+            <div role="alert" className="mt-6 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+              <p>Não foi possível concluir a entrada. Tente novamente.</p>
+              {failureDetail && <p className="mt-1 text-xs">{failureDetail}</p>}
             </div>
+          )}
+          {error && (
+            <p role="alert" className="mt-6 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+              {error}
+            </p>
+          )}
 
-            <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-navy-900">
-                Senha
-              </label>
-              <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Sua senha"
-                  className="input-field pl-10"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
-            )}
-
-            <button type="submit" className="btn-gold w-full py-3">
+          <div className="mt-8 space-y-3">
+            <button type="button" onClick={() => start(signIn)} className="btn-gold w-full py-3">
+              <LogIn className="h-4 w-4" />
               Entrar
             </button>
-          </form>
+            <button type="button" onClick={() => start(signUp)} className="btn-outline w-full py-3">
+              <MailCheck className="h-4 w-4" />
+              Recebi um convite — criar minha conta
+            </button>
+          </div>
+
+          <p className="mt-4 text-center text-xs text-slate-500">
+            O acesso é restrito a pessoas convidadas pela administração da igreja.
+          </p>
 
           <p className="mt-6 text-center text-xs text-slate-400">
             Acesso disponível para administradores, pastores, líderes e membros — cada perfil com

@@ -14,7 +14,6 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppAgendaRouteImport } from './routes/_app/agenda'
 import { Route as AppComunicacaoRouteImport } from './routes/_app/comunicacao'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
-import { Route as AppDashboardPreviewRouteImport } from './routes/_app/dashboard-preview'
 import { Route as AppDepartamentosRouteImport } from './routes/_app/departamentos'
 import { Route as AppEscalasRouteImport } from './routes/_app/escalas'
 import { Route as AppEscolaBiblicaRouteImport } from './routes/_app/escola-biblica'
@@ -23,6 +22,7 @@ import { Route as AppMembrosRouteImport } from './routes/_app/membros'
 import { Route as AppMinisteriosRouteImport } from './routes/_app/ministerios'
 import { Route as AppPresencaRouteImport } from './routes/_app/presenca'
 import { Route as AppVisitantesRouteImport } from './routes/_app/visitantes'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,11 +46,6 @@ const AppComunicacaoRoute = AppComunicacaoRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardPreviewRoute = AppDashboardPreviewRouteImport.update({
-  id: '/dashboard-preview',
-  path: '/dashboard-preview',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDepartamentosRoute = AppDepartamentosRouteImport.update({
@@ -93,13 +88,17 @@ const AppVisitantesRoute = AppVisitantesRouteImport.update({
   path: '/visitantes',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agenda': typeof AppAgendaRoute
   '/comunicacao': typeof AppComunicacaoRoute
   '/dashboard': typeof AppDashboardRoute
-  '/dashboard-preview': typeof AppDashboardPreviewRoute
   '/departamentos': typeof AppDepartamentosRoute
   '/escalas': typeof AppEscalasRoute
   '/escola-biblica': typeof AppEscolaBiblicaRoute
@@ -108,13 +107,13 @@ export interface FileRoutesByFullPath {
   '/ministerios': typeof AppMinisteriosRoute
   '/presenca': typeof AppPresencaRoute
   '/visitantes': typeof AppVisitantesRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agenda': typeof AppAgendaRoute
   '/comunicacao': typeof AppComunicacaoRoute
   '/dashboard': typeof AppDashboardRoute
-  '/dashboard-preview': typeof AppDashboardPreviewRoute
   '/departamentos': typeof AppDepartamentosRoute
   '/escalas': typeof AppEscalasRoute
   '/escola-biblica': typeof AppEscolaBiblicaRoute
@@ -123,6 +122,7 @@ export interface FileRoutesByTo {
   '/ministerios': typeof AppMinisteriosRoute
   '/presenca': typeof AppPresencaRoute
   '/visitantes': typeof AppVisitantesRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -131,7 +131,6 @@ export interface FileRoutesById {
   '/_app/agenda': typeof AppAgendaRoute
   '/_app/comunicacao': typeof AppComunicacaoRoute
   '/_app/dashboard': typeof AppDashboardRoute
-  '/_app/dashboard-preview': typeof AppDashboardPreviewRoute
   '/_app/departamentos': typeof AppDepartamentosRoute
   '/_app/escalas': typeof AppEscalasRoute
   '/_app/escola-biblica': typeof AppEscolaBiblicaRoute
@@ -140,6 +139,7 @@ export interface FileRoutesById {
   '/_app/ministerios': typeof AppMinisteriosRoute
   '/_app/presenca': typeof AppPresencaRoute
   '/_app/visitantes': typeof AppVisitantesRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -148,7 +148,6 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/comunicacao'
     | '/dashboard'
-    | '/dashboard-preview'
     | '/departamentos'
     | '/escalas'
     | '/escola-biblica'
@@ -157,13 +156,13 @@ export interface FileRouteTypes {
     | '/ministerios'
     | '/presenca'
     | '/visitantes'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/agenda'
     | '/comunicacao'
     | '/dashboard'
-    | '/dashboard-preview'
     | '/departamentos'
     | '/escalas'
     | '/escola-biblica'
@@ -172,6 +171,7 @@ export interface FileRouteTypes {
     | '/ministerios'
     | '/presenca'
     | '/visitantes'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -179,7 +179,6 @@ export interface FileRouteTypes {
     | '/_app/agenda'
     | '/_app/comunicacao'
     | '/_app/dashboard'
-    | '/_app/dashboard-preview'
     | '/_app/departamentos'
     | '/_app/escalas'
     | '/_app/escola-biblica'
@@ -188,11 +187,13 @@ export interface FileRouteTypes {
     | '/_app/ministerios'
     | '/_app/presenca'
     | '/_app/visitantes'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -230,13 +231,6 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/dashboard-preview': {
-      id: '/_app/dashboard-preview'
-      path: '/dashboard-preview'
-      fullPath: '/dashboard-preview'
-      preLoaderRoute: typeof AppDashboardPreviewRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/departamentos': {
@@ -295,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppVisitantesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -302,7 +303,6 @@ interface AppRouteChildren {
   AppAgendaRoute: typeof AppAgendaRoute
   AppComunicacaoRoute: typeof AppComunicacaoRoute
   AppDashboardRoute: typeof AppDashboardRoute
-  AppDashboardPreviewRoute: typeof AppDashboardPreviewRoute
   AppDepartamentosRoute: typeof AppDepartamentosRoute
   AppEscalasRoute: typeof AppEscalasRoute
   AppEscolaBiblicaRoute: typeof AppEscolaBiblicaRoute
@@ -317,7 +317,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppAgendaRoute: AppAgendaRoute,
   AppComunicacaoRoute: AppComunicacaoRoute,
   AppDashboardRoute: AppDashboardRoute,
-  AppDashboardPreviewRoute: AppDashboardPreviewRoute,
   AppDepartamentosRoute: AppDepartamentosRoute,
   AppEscalasRoute: AppEscalasRoute,
   AppEscolaBiblicaRoute: AppEscolaBiblicaRoute,
@@ -333,6 +332,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -72,39 +72,67 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow-card:
+    0 1px 3px oklch(0.259 0.059 256.3 / 0.08), 0 4px 16px oklch(0.259 0.059 256.3 / 0.06);
+  --color-navy-50: oklch(0.966 0.009 258.3);
+  --color-navy-100: oklch(0.919 0.02 257.5);
+  --color-navy-200: oklch(0.853 0.038 258.4);
+  --color-navy-300: oklch(0.754 0.062 253.2);
+  --color-navy-400: oklch(0.63 0.091 253.3);
+  --color-navy-500: oklch(0.527 0.108 255.7);
+  --color-navy-600: oklch(0.445 0.105 259.1);
+  --color-navy-700: oklch(0.386 0.089 260.5);
+  --color-navy-800: oklch(0.352 0.072 258.8);
+  --color-navy-900: oklch(0.259 0.059 256.3);
+  --color-navy-950: oklch(0.217 0.049 256.8);
+  --color-gold-50: oklch(0.985 0.012 91.5);
+  --color-gold-100: oklch(0.964 0.03 92.3);
+  --color-gold-200: oklch(0.92 0.062 91.1);
+  --color-gold-300: oklch(0.864 0.101 90.2);
+  --color-gold-400: oklch(0.804 0.127 86.3);
+  --color-gold-500: oklch(0.742 0.138 84.3);
+  --color-gold-600: oklch(0.728 0.138 89.7);
+  --color-gold-700: oklch(0.622 0.118 83);
+  --color-gold-800: oklch(0.534 0.098 80.6);
+  --color-gold-900: oklch(0.469 0.081 80.6);
+  --color-gold-950: oklch(0.314 0.055 76.4);
+}
+
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.75rem;
+  --background: oklch(0.968 0.007 247.896);
+  --foreground: oklch(0.259 0.059 256.3);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.259 0.059 256.3);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --popover-foreground: oklch(0.259 0.059 256.3);
+  --primary: oklch(0.259 0.059 256.3);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --secondary-foreground: oklch(0.259 0.059 256.3);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --accent: oklch(0.742 0.138 84.3);
+  --accent-foreground: oklch(0.217 0.049 256.8);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.527 0.108 255.7);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar: oklch(0.217 0.049 256.8);
+  --sidebar-foreground: oklch(0.919 0.02 257.5);
+  --sidebar-primary: oklch(0.742 0.138 84.3);
+  --sidebar-primary-foreground: oklch(0.217 0.049 256.8);
+  --sidebar-accent: oklch(0.259 0.059 256.3);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.259 0.059 256.3);
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
@@ -149,8 +177,28 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-600 px-5 py-2.5 text-sm font-semibold text-navy-950 shadow-xs transition hover:bg-gold-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy-900 transition placeholder:text-slate-400 focus:border-navy-500 focus:ring-2 focus:ring-navy-500/20 focus:outline-none;
   }
 }

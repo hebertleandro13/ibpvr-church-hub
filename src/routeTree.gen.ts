@@ -10,33 +10,189 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppAgendaRouteImport } from './routes/_app/agenda'
+import { Route as AppComunicacaoRouteImport } from './routes/_app/comunicacao'
+import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppDashboardPreviewRouteImport } from './routes/_app/dashboard-preview'
+import { Route as AppDepartamentosRouteImport } from './routes/_app/departamentos'
+import { Route as AppEscalasRouteImport } from './routes/_app/escalas'
+import { Route as AppEscolaBiblicaRouteImport } from './routes/_app/escola-biblica'
+import { Route as AppFinanceiroRouteImport } from './routes/_app/financeiro'
+import { Route as AppMembrosRouteImport } from './routes/_app/membros'
+import { Route as AppMinisteriosRouteImport } from './routes/_app/ministerios'
+import { Route as AppPresencaRouteImport } from './routes/_app/presenca'
+import { Route as AppVisitantesRouteImport } from './routes/_app/visitantes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAgendaRoute = AppAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppComunicacaoRoute = AppComunicacaoRouteImport.update({
+  id: '/comunicacao',
+  path: '/comunicacao',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardPreviewRoute = AppDashboardPreviewRouteImport.update({
+  id: '/dashboard-preview',
+  path: '/dashboard-preview',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDepartamentosRoute = AppDepartamentosRouteImport.update({
+  id: '/departamentos',
+  path: '/departamentos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEscalasRoute = AppEscalasRouteImport.update({
+  id: '/escalas',
+  path: '/escalas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEscolaBiblicaRoute = AppEscolaBiblicaRouteImport.update({
+  id: '/escola-biblica',
+  path: '/escola-biblica',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFinanceiroRoute = AppFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMembrosRoute = AppMembrosRouteImport.update({
+  id: '/membros',
+  path: '/membros',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMinisteriosRoute = AppMinisteriosRouteImport.update({
+  id: '/ministerios',
+  path: '/ministerios',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPresencaRoute = AppPresencaRouteImport.update({
+  id: '/presenca',
+  path: '/presenca',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVisitantesRoute = AppVisitantesRouteImport.update({
+  id: '/visitantes',
+  path: '/visitantes',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AppAgendaRoute
+  '/comunicacao': typeof AppComunicacaoRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/dashboard-preview': typeof AppDashboardPreviewRoute
+  '/departamentos': typeof AppDepartamentosRoute
+  '/escalas': typeof AppEscalasRoute
+  '/escola-biblica': typeof AppEscolaBiblicaRoute
+  '/financeiro': typeof AppFinanceiroRoute
+  '/membros': typeof AppMembrosRoute
+  '/ministerios': typeof AppMinisteriosRoute
+  '/presenca': typeof AppPresencaRoute
+  '/visitantes': typeof AppVisitantesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AppAgendaRoute
+  '/comunicacao': typeof AppComunicacaoRoute
+  '/dashboard': typeof AppDashboardRoute
+  '/dashboard-preview': typeof AppDashboardPreviewRoute
+  '/departamentos': typeof AppDepartamentosRoute
+  '/escalas': typeof AppEscalasRoute
+  '/escola-biblica': typeof AppEscolaBiblicaRoute
+  '/financeiro': typeof AppFinanceiroRoute
+  '/membros': typeof AppMembrosRoute
+  '/ministerios': typeof AppMinisteriosRoute
+  '/presenca': typeof AppPresencaRoute
+  '/visitantes': typeof AppVisitantesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/agenda': typeof AppAgendaRoute
+  '/_app/comunicacao': typeof AppComunicacaoRoute
+  '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/dashboard-preview': typeof AppDashboardPreviewRoute
+  '/_app/departamentos': typeof AppDepartamentosRoute
+  '/_app/escalas': typeof AppEscalasRoute
+  '/_app/escola-biblica': typeof AppEscolaBiblicaRoute
+  '/_app/financeiro': typeof AppFinanceiroRoute
+  '/_app/membros': typeof AppMembrosRoute
+  '/_app/ministerios': typeof AppMinisteriosRoute
+  '/_app/presenca': typeof AppPresencaRoute
+  '/_app/visitantes': typeof AppVisitantesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agenda'
+    | '/comunicacao'
+    | '/dashboard'
+    | '/dashboard-preview'
+    | '/departamentos'
+    | '/escalas'
+    | '/escola-biblica'
+    | '/financeiro'
+    | '/membros'
+    | '/ministerios'
+    | '/presenca'
+    | '/visitantes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agenda'
+    | '/comunicacao'
+    | '/dashboard'
+    | '/dashboard-preview'
+    | '/departamentos'
+    | '/escalas'
+    | '/escola-biblica'
+    | '/financeiro'
+    | '/membros'
+    | '/ministerios'
+    | '/presenca'
+    | '/visitantes'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/agenda'
+    | '/_app/comunicacao'
+    | '/_app/dashboard'
+    | '/_app/dashboard-preview'
+    | '/_app/departamentos'
+    | '/_app/escalas'
+    | '/_app/escola-biblica'
+    | '/_app/financeiro'
+    | '/_app/membros'
+    | '/_app/ministerios'
+    | '/_app/presenca'
+    | '/_app/visitantes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +204,135 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/agenda': {
+      id: '/_app/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AppAgendaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/comunicacao': {
+      id: '/_app/comunicacao'
+      path: '/comunicacao'
+      fullPath: '/comunicacao'
+      preLoaderRoute: typeof AppComunicacaoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/dashboard-preview': {
+      id: '/_app/dashboard-preview'
+      path: '/dashboard-preview'
+      fullPath: '/dashboard-preview'
+      preLoaderRoute: typeof AppDashboardPreviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/departamentos': {
+      id: '/_app/departamentos'
+      path: '/departamentos'
+      fullPath: '/departamentos'
+      preLoaderRoute: typeof AppDepartamentosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/escalas': {
+      id: '/_app/escalas'
+      path: '/escalas'
+      fullPath: '/escalas'
+      preLoaderRoute: typeof AppEscalasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/escola-biblica': {
+      id: '/_app/escola-biblica'
+      path: '/escola-biblica'
+      fullPath: '/escola-biblica'
+      preLoaderRoute: typeof AppEscolaBiblicaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/financeiro': {
+      id: '/_app/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof AppFinanceiroRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/membros': {
+      id: '/_app/membros'
+      path: '/membros'
+      fullPath: '/membros'
+      preLoaderRoute: typeof AppMembrosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ministerios': {
+      id: '/_app/ministerios'
+      path: '/ministerios'
+      fullPath: '/ministerios'
+      preLoaderRoute: typeof AppMinisteriosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/presenca': {
+      id: '/_app/presenca'
+      path: '/presenca'
+      fullPath: '/presenca'
+      preLoaderRoute: typeof AppPresencaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/visitantes': {
+      id: '/_app/visitantes'
+      path: '/visitantes'
+      fullPath: '/visitantes'
+      preLoaderRoute: typeof AppVisitantesRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAgendaRoute: typeof AppAgendaRoute
+  AppComunicacaoRoute: typeof AppComunicacaoRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppDashboardPreviewRoute: typeof AppDashboardPreviewRoute
+  AppDepartamentosRoute: typeof AppDepartamentosRoute
+  AppEscalasRoute: typeof AppEscalasRoute
+  AppEscolaBiblicaRoute: typeof AppEscolaBiblicaRoute
+  AppFinanceiroRoute: typeof AppFinanceiroRoute
+  AppMembrosRoute: typeof AppMembrosRoute
+  AppMinisteriosRoute: typeof AppMinisteriosRoute
+  AppPresencaRoute: typeof AppPresencaRoute
+  AppVisitantesRoute: typeof AppVisitantesRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAgendaRoute: AppAgendaRoute,
+  AppComunicacaoRoute: AppComunicacaoRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppDashboardPreviewRoute: AppDashboardPreviewRoute,
+  AppDepartamentosRoute: AppDepartamentosRoute,
+  AppEscalasRoute: AppEscalasRoute,
+  AppEscolaBiblicaRoute: AppEscolaBiblicaRoute,
+  AppFinanceiroRoute: AppFinanceiroRoute,
+  AppMembrosRoute: AppMembrosRoute,
+  AppMinisteriosRoute: AppMinisteriosRoute,
+  AppPresencaRoute: AppPresencaRoute,
+  AppVisitantesRoute: AppVisitantesRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

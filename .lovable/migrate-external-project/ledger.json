@@ -1,0 +1,79 @@
+[
+  {
+    "capability": "code",
+    "source": "Bolt export: Vite + React 18 + Tailwind 3 SPA, state-based navigation (login, dashboard, 10 module screens)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema",
+    "source": "none (no migrations, no tables, no data client in source)",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "none (all screens are empty states)",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "auth identities",
+    "source": "placeholder login: any email/password accepted, user held in memory only",
+    "outcome": "preserve placeholder pending user decision",
+    "status": "pending",
+    "next_action": "User answers the sign-in question; add real accounts if chosen"
+  },
+  {
+    "capability": "authorization",
+    "source": "none (five profiles planned, not implemented)",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "none",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "external providers",
+    "source": "@supabase/supabase-js listed in package.json but never imported; no env vars",
+    "outcome": "drop unused dependency",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "public endpoints, callbacks, webhooks, schedules",
+    "source": "none",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "secrets",
+    "source": "none",
+    "outcome": "absent",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "cutover",
+    "source": "/dashboard-preview no-login preview path",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "typecheck, route test, and browser check of login, dashboard, module navigation, mobile menu, sign-out, guard and /dashboard-preview passed",
+    "status": "verified",
+    "next_action": "none"
+  }
+]

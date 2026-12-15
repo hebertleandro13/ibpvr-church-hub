@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Every screen is a route file: `/` is the login, and the signed-in screens (dashboard and one file per module) live under the `_app` layout route, which renders the shell. Why: no state-based page switcher, so each screen has its own URL.
+- Screen components live in `src/modules/<module>/`; route files only wire head metadata and the component. Why: keeps the per-module folder structure of the original app.
+- Session state is read only through `useSession()` in `src/lib/session.tsx`. Why: one place to swap the placeholder login for real accounts.
+- Brand colors are the `navy-*` and `gold-*` scales defined in `src/styles.css`; components use those (plus neutral slate/white), never raw hex values. Why: one palette source.

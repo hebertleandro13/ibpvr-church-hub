@@ -8,8 +8,8 @@
   },
   {
     "capability": "schema",
-    "source": "none (no migrations, no tables, no data client in source)",
-    "outcome": "absent",
+    "source": "existing tables profiles, departments, user_departments in the connected Supabase project",
+    "outcome": "preserved, no changes",
     "status": "verified",
     "next_action": "none"
   },
@@ -22,15 +22,15 @@
   },
   {
     "capability": "auth identities",
-    "source": "placeholder login: any email/password accepted, user held in memory only",
-    "outcome": "replaced placeholder login with Lovable Auth accounts (sign-up off, invitation only); source had no real users to import",
+    "source": "user-connected Supabase project (existing admin in Supabase Auth)",
+    "outcome": "login is Supabase Auth e-mail and password; panel requires an existing, active profiles row looked up by the authenticated user id",
     "status": "pending",
-    "next_action": "Owner confirms sign-in and sign-out in the preview; sign-out could not be confirmed in the sandbox"
+    "next_action": "Owner signs in with the existing admin account to confirm; owner turns off public sign-up in Supabase Auth settings"
   },
   {
     "capability": "authorization",
-    "source": "none (five profiles planned, not implemented)",
-    "outcome": "absent",
+    "source": "existing database access rules (is_admin, self-or-admin reads), unchanged",
+    "outcome": "preserved as is",
     "status": "verified",
     "next_action": "none"
   },

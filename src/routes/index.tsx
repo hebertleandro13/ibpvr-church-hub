@@ -1,21 +1,17 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import LoginPage from "@/modules/LoginPage";
+import { isAccessBlock, type AccessBlock } from "@/lib/access";
 
 interface LoginSearch {
-  error?: string;
-  error_description?: string;
+  bloqueio?: AccessBlock;
+  erro?: string;
 }
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): LoginSearch => ({
-    ...(typeof search["error"] === "string" ? { error: search["error"] } : {}),
-    ...(typeof search["error_description"] === "string"
-      ? { error_description: search["error_description"] }
-      : {}),
+    ...(isAccessBlock(search["bloqueio"]) ? { bloqueio: search["bloqueio"] } : {}),
+    ...(search["erro"] !== undefined ? { erro: "1" } : {}),
   }),
-  beforeLoad: ({ context }) => {
-    if (context.session) throw redirect({ to: "/dashboard" });
-  },
   head: () => ({
     meta: [
       { title: "Entrar — IBPVR Gestão Eclesiástica" },
@@ -34,6 +30,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { error, error_description } = Route.useSearch();
-  return <LoginPage failed={Boolean(error)} failureDetail={error_description} />;
+  const { bloqueio, erro } = Route.useSearch();
+  return <LoginPage blocked={bloqueio} failedToLoad={Boolean(erro)} />;
 }

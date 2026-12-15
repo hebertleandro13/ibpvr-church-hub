@@ -33,6 +33,8 @@ use the editor.
 
 - Every screen is a route file: `/` is the login, and the signed-in screens (dashboard and one file per module) live under the `_app` layout route, which renders the shell. Why: no state-based page switcher, so each screen has its own URL.
 - Screen components live in `src/modules/<module>/`; route files only wire head metadata and the component. Why: keeps the per-module folder structure of the original app.
-- Components read the signed-in person and start sign-in, sign-out and account management only through `src/lib/session.tsx`, which wraps Lovable Auth. Why: one place for locale and landing pages.
-- The `_app` layout's `beforeLoad` is the only screen guard; any server function that returns or changes private data must check the session itself. Why: route guards do not protect server functions.
+- Sign-in is Supabase Auth through the generated Supabase client; app code never calls Lovable Auth (`@/integrations/lovable-client`, `@/integrations/auth`), whose generated files are left unused. Why: profiles and database access rules are keyed on Supabase Auth user ids.
+- Components sign in, sign out and read the signed-in person only through `src/lib/session.tsx`; the rule for who may enter lives in the pure `decideAccess` in `src/lib/access.ts`. Why: one place for the access rule, testable without a database.
+- The `_app` layout (`ssr: false`) is the only screen guard: its `beforeLoad` loads the profile by the authenticated user id and puts `user` in route context. Why: the session lives in the browser.
+- Private data is protected by the database's access rules; a server function that returns or changes private data must use `requireSupabaseAuth`. Why: route guards do not protect data.
 - Brand colors are the `navy-*` and `gold-*` scales defined in `src/styles.css`; components use those (plus neutral slate/white), never raw hex values. Why: one palette source.

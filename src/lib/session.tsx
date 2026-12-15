@@ -1,37 +1,64 @@
-import { lovable } from "@/integrations/lovable-client";
+import { getRouteApi } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+import { decideAccess, type AccessBlock } from "@/lib/access";
 import type { AppUser } from "@/types";
 
-// The app's language, passed to the hosted sign-in and account pages.
-const LOCALE = "pt-BR";
-const HOME = "/dashboard";
-const LOGIN = "/";
+export type Access =
+  | { status: "signed-out" }
+  | { status: "blocked"; reason: AccessBlock }
+  | { status: "error" }
+  | { status: "ok"; user: AppUser };
 
-function nameFromEmail(email: string) {
-  return (email.split("@")[0] ?? "")
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+/**
+ * Reads the saved sign-in and the matching profile (looked up by the
+ * authenticated user's id). Runs in the browser only.
+ */
+export async function loadAccess(): Promise<Access> {
+  const { data, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) return { status: "error" };
+  const account = data.session?.user;
+  if (!account) return { status: "signed-out" };
+
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("full_name, system_role, active")
+    .eq("id", account.id)
+    .maybeSingle();
+  if (error) return { status: "error" };
+
+  const decision = decideAccess({ id: account.id, email: account.email ?? "" }, profile);
+  return decision.allowed
+    ? { status: "ok", user: decision.user }
+    : { status: "blocked", reason: decision.reason };
 }
 
-/** The signed-in person, or null when signed out. */
-export function useSession(): { user: AppUser | null; isPending: boolean } {
-  const { data, isPending } = lovable.auth.useSession();
-  const account = data?.user;
-  if (!account) return { user: null, isPending };
-  const email = account.email ?? "";
-  const name = account.name?.trim() || nameFromEmail(email) || "Usuário";
-  return { user: { name, email }, isPending };
+/** Signs in with e-mail and password. Resolves false when the credentials are refused. */
+export async function signIn(email: string, password: string): Promise<boolean> {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  return !error;
 }
 
-// Call these straight from a click handler, before awaiting anything else,
-// so the browser allows the sign-in window to open.
-export const signIn = () =>
-  lovable.auth.signIn({ callbackURL: HOME, errorCallbackURL: LOGIN, locale: LOCALE });
+/** Ends the sign-in on this device. Resolves false when it could not be ended. */
+export async function signOut(): Promise<boolean> {
+  const { error } = await supabase.auth.signOut({ scope: "local" });
+  return !error;
+}
 
-export const signUp = () =>
-  lovable.auth.signUp({ callbackURL: HOME, errorCallbackURL: LOGIN, locale: LOCALE });
+/** Calls back when the person signs out here or in another tab, or the sign-in expires. */
+export function onSignedOut(callback: () => void): () => void {
+  const { data } = supabase.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") callback();
+  });
+  return () => data.subscription.unsubscribe();
+}
 
-export const signOut = () => lovable.auth.signOut({ callbackURL: LOGIN });
+const appRoute = getRouteApi("/_app");
 
-export const openAccount = () => lovable.auth.openAccount({ locale: LOCALE });
+/** The signed-in person with an active profile. Only for screens inside the panel. */
+export function useCurrentUser(): AppUser {
+  return appRoute.useRouteContext().user;
+}
+
+export function roleLabel(role: string): string {
+  return role === "admin" ? "Administrador" : "Usuário";
+}

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Dashboard from "@/modules/Dashboard";
-import { useSession } from "@/lib/session";
+import { useCurrentUser } from "@/lib/session";
 
 export const Route = createFileRoute("/_app/dashboard")({
   head: () => ({
@@ -18,6 +18,5 @@ export const Route = createFileRoute("/_app/dashboard")({
 });
 
 function DashboardRoute() {
-  const { user } = useSession();
-  return user ? <Dashboard user={user} /> : null;
+  return <Dashboard user={useCurrentUser()} />;
 }

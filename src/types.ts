@@ -1,6 +1,10 @@
 export interface AppUser {
+  /** The authenticated user's id, the same id as the profile. */
+  id: string;
   name: string;
   email: string;
+  /** The profile's system role, as stored. */
+  role: string;
 }
 
 export type ModuleId =
